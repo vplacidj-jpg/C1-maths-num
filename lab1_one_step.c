@@ -101,12 +101,8 @@ double complex f(double complex y)
  */
 double complex step_ee(double complex y, double h)
 {
-    /* uncomment ONE line, and delete "return y;" below
-     * (a)  return y + f(y);
-     * (b)  return y + h * f(y);
-     * (c)  return y + h f(y);
-     */
-    return y;          /* <- placeholder: does nothing, so that the code compiles */
+    return y + h * f(y);
+    
 }
 
 /* >>> TODO 2 <<<  IMPLICIT EULER, slide 21 :   y_{n+1} = y_n + h f(y_{n+1})
@@ -120,11 +116,8 @@ double complex step_ee(double complex y, double h)
  */
 double complex step_ie(double complex y, double h)
 {
-    /* (a)  return y + h * f(y);
-     * (b)  return y * (1.0 - h * lambda);
-     * (c)  return y / (1.0 - h * lambda);
-     */
-    return y;          /* <- placeholder */
+    return y / (1.0 - h * lambda);
+    
 }
 
 /* >>> TODO 3 <<<  CRANK-NICOLSON, slide 24 :   y_{n+1} = y_n + h/2 [ f(y_n) + f(y_{n+1}) ]
@@ -136,12 +129,7 @@ double complex step_ie(double complex y, double h)
  */
 double complex step_cn(double complex y, double h)
 {
-    /* (a)  return y * (1.0 + h*lambda/2) / (1.0 - h*lambda/2);
-     * (b)  return y * (1 + 1/2*h*lambda) / (1 - 1/2*h*lambda);
-     * (c)  return y * (1.0 + h*lambda/2) / (1.0 + h*lambda/2);
-     * Hint for (b): what is 1/2 in C?  Try  printf("%d\n", 1/2);
-     */
-    return y;          /* <- placeholder */
+    return y * (1.0 + h*lambda/2) / (1.0 - h*lambda/2);
 }
 
 /* ---- the main program: the loop of the flowchart ---------------------------------------- */
@@ -191,3 +179,4 @@ int main(void)
      *  Q5  Halve h: by how much does the error of EE at t = tmax go down? And of CN?    */
     return 0;
 }
+
